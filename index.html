@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex-Quantum | Finance Terminal</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2454/2454290.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#050505] text-white overflow-hidden">
+
+    <div class="flex h-screen overflow-hidden">
+        <nav class="w-20 hover:w-64 transition-all duration-500 bg-[#0a0a0a] border-r border-white/10 flex flex-col items-center py-8 z-50 group">
+            <div class="mb-12"><img src="https://cdn-icons-png.flaticon.com/512/2454/2454290.png" class="w-10 glow-icon"></div>
+            <div class="space-y-8 flex-1">
+                <div class="nav-item"><span>🏠</span><p class="hidden group-hover:block ml-4">Terminal</p></div>
+                <div class="nav-item"><span>📊</span><p class="hidden group-hover:block ml-4">Markets</p></div>
+                <div class="nav-item"><span>💼</span><p class="hidden group-hover:block ml-4">Portfolio</p></div>
+                <div class="nav-item"><span>⚙️</span><p class="hidden group-hover:block ml-4">Settings</p></div>
+            </div>
+        </nav>
+
+        <main class="flex-1 p-8 overflow-y-auto custom-scroll">
+            <header class="flex justify-between items-center mb-10">
+                <div>
+                    <h1 class="text-4xl font-black tracking-widest uppercase bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-600">Quantum.Terminal</h1>
+                    <p id="live-clock" class="text-gray-500 font-mono mt-1 text-sm"></p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500 uppercase">Available Balance</p>
+                        <h2 id="total-balance" class="text-2xl font-bold text-green-400">$45,290.00</h2>
+                    </div>
+                    <button id="depositBtn" class="bg-white text-black px-6 py-2 rounded-full font-bold hover:bg-blue-400 transition-all">Deposit</button>
+                </div>
+            </header>
+
+            <div class="grid grid-cols-12 gap-6">
+                
+                <div class="col-span-8 bg-[#111] p-6 rounded-3xl border border-white/5 relative overflow-hidden">
+                    <div class="flex justify-between mb-6">
+                        <h3 class="text-xl font-bold">Market Overview (BTC/USD)</h3>
+                        <select class="bg-black border border-white/10 rounded px-2 text-xs">
+                            <option>Live Feed</option>
+                            <option>1 Hour</option>
+                        </select>
+                    </div>
+                    <canvas id="mainChart" height="150"></canvas>
+                </div>
+
+                <div class="col-span-4 space-y-4">
+                    <h3 class="text-xl font-bold mb-4">Hot Assets</h3>
+                    <div class="asset-card" onclick="updateChart('BTC')">
+                        <span>Bitcoin</span>
+                        <span class="text-green-500">+$1.2k</span>
+                    </div>
+                    <div class="asset-card" onclick="updateChart('ETH')">
+                        <span>Ethereum</span>
+                        <span class="text-red-500">-$42.0</span>
+                    </div>
+                    <div class="asset-card" onclick="updateChart('SOL')">
+                        <span>Solana</span>
+                        <span class="text-green-500">+$5.4</span>
+                    </div>
+                </div>
+
+                <div class="col-span-12 bg-[#111] rounded-3xl border border-white/5 p-6">
+                    <h3 class="text-xl font-bold mb-6">Recent Activity</h3>
+                    <table class="w-full text-left">
+                        <thead class="text-gray-500 text-sm border-b border-white/5">
+                            <tr>
+                                <th class="pb-4">Asset</th>
+                                <th class="pb-4">Type</th>
+                                <th class="pb-4">Amount</th>
+                                <th class="pb-4">Status</th>
+                                <th class="pb-4">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activityBody">
+                            </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
